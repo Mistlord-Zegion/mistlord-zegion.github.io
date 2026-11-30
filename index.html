@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prabesh Pokharel</title>
+<meta name="description" content="Portfolio of Prabesh Pokharel, a first-year BCA-IT student working with C and learning Python.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b1220'/><text x='50' y='68' font-size='56' text-anchor='middle' font-family='sans-serif' font-weight='800' fill='%2338bdf8'>P</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060a12;--panel:#0d1424;--line:#1c2740;--text:#e8eefc;--mute:#8a98b8;--cyan:#38bdf8;--violet:#a78bfa;
+--font:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--font);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.glow{position:fixed;z-index:-2;inset:0;background:
+ radial-gradient(50vw 40vw at 15% 10%,rgba(56,189,248,.16),transparent 70%),
+ radial-gradient(45vw 40vw at 90% 70%,rgba(167,139,250,.16),transparent 70%)}
+
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(1.5rem,7vw,7rem);position:relative}
+.domain{display:inline-flex;align-items:center;gap:.6rem;align-self:flex-start;padding:.4rem 1rem;border:1px solid var(--line);border-radius:999px;color:var(--mute);font-size:.9rem;background:rgba(13,20,36,.6);backdrop-filter:blur(6px)}
+.domain::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{margin:1.5rem 0;font-weight:800;font-size:clamp(3rem,11vw,9.5rem);line-height:.95;letter-spacing:-.045em}
+h1 .l{display:block;background:linear-gradient(100deg,#fff 10%,var(--cyan) 55%,var(--violet) 95%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s ease-in-out infinite alternate}
+h1 .l+.l{background-position:100% 0}
+@keyframes sheen{to{background-position:100% 0}}
+.alias{margin-top:1rem;color:var(--cyan);font-size:.95rem}
+.hero p{max-width:40ch;color:var(--mute);font-size:clamp(1rem,2vw,1.25rem)}
+.cta{margin-top:2.2rem;display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:12px;text-decoration:none;font-weight:500;border:1px solid var(--line);background:rgba(13,20,36,.6);transition:transform .2s,border-color .2s}
+.btn:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.btn.main{background:linear-gradient(100deg,var(--cyan),var(--violet));border:0;color:#06101f;font-weight:800}
+
+section.wrap{max-width:1150px;margin:auto;padding:clamp(4rem,9vw,7rem) clamp(1.5rem,6vw,3rem)}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:500;letter-spacing:-.02em;margin-bottom:.5rem}
+.sub{color:var(--mute);margin-bottom:2rem}
+.grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{position:relative;display:flex;flex-direction:column;gap:.5rem;padding:1.5rem;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-decoration:none;overflow:hidden;transition:transform .2s,border-color .2s}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(56,189,248,.14),transparent 70%);opacity:0;transition:opacity .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.card:hover::after{opacity:1}
+.card h3{font-size:1.15rem;font-weight:500;word-break:break-word}
+.card p{color:var(--mute);font-size:.93rem;flex:1}
+.meta{display:flex;gap:1rem;color:var(--cyan);font-size:.85rem}
+.skill{cursor:default}.skill:hover{transform:none;border-color:var(--line)}.skill::after{display:none}
+.about{max-width:62ch;color:#c5d0e8;font-size:1.05rem}
+.state{color:var(--mute);padding:1.5rem;border:1px dashed var(--line);border-radius:16px}
+.links{display:flex;gap:1rem;flex-wrap:wrap}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:2rem;border-top:1px solid var(--line)}
+
+@media(prefers-reduced-motion:reduce){h1 .l,.domain::before{animation:none}html{scroll-behavior:auto}.btn,.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<canvas id="net" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <span class="domain">pokharelp.com.np</span>
+  <h1><span class="l">Prabesh</span><span class="l">Pokharel</span></h1>
+  <p>First-year BCA-IT student. I write C and I am learning Python.</p>
+  <div class="alias">Online as Mistlord Zegion</div>
+  <nav class="cta" aria-label="Primary">
+    <a class="btn main" href="#projects">View projects</a>
+    <a class="btn" href="https://github.com/Mistlord-Zegion" target="_blank" rel="noopener">GitHub profile</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap" id="about">
+    <h2>About</h2>
+    <p class="about">I am a first-year BCA-IT student. I am comfortable with C and I am teaching myself Python in my own time. This portfolio will grow as I build more, and the projects below update automatically from my GitHub.</p>
+  </section>
+
+  <section class="wrap" id="skills">
+    <h2>Skills</h2>
+    <p class="sub">What I work with right now.</p>
+    <div class="grid">
+      <div class="card skill"><h3>C</h3><p>Programming language I am comfortable with.</p><div class="meta"><span>Comfortable</span></div></div>
+      <div class="card skill"><h3>Python</h3><p>Self-taught through my own classes and practice.</p><div class="meta"><span>Learning</span></div></div>
+      <div class="card skill"><h3>BCA-IT</h3><p>First-year student building a foundation in computing.</p><div class="meta"><span>Studying</span></div></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="projects">
+    <h2>Projects</h2>
+    <p class="sub">Loaded live from my public GitHub repositories.</p>
+    <div class="grid" id="repos"><div class="state">Loading projects…</div></div>
+  </section>
+</main>
+
+<footer>© <span id="yr">2026</span> Prabesh Pokharel</footer>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  /* Projects from GitHub */
+  var box=document.getElementById('repos');
+  function note(t){box.innerHTML='';var d=document.createElement('div');d.className='state';d.textContent=t;box.appendChild(d)}
+  fetch('https://api.github.com/users/Mistlord-Zegion/repos?sort=updated&per_page=30')
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(list){
+      list=list.filter(function(r){return !r.fork && r.name.toLowerCase()!=='mistlord-zegion.github.io'});
+      if(!list.length){note('No public projects yet. New ones will appear here automatically.');return}
+      box.innerHTML='';
+      list.forEach(function(r){
+        var a=document.createElement('a');a.className='card';a.href=r.html_url;a.target='_blank';a.rel='noopener';
+        var h=document.createElement('h3');h.textContent=r.name;
+        var p=document.createElement('p');p.textContent=r.description||'No description yet.';
+        var m=document.createElement('div');m.className='meta';
+        if(r.language){var s=document.createElement('span');s.textContent=r.language;m.appendChild(s)}
+        var st=document.createElement('span');st.textContent='★ '+r.stargazers_count;m.appendChild(st);
+        a.append(h,p,m);
+        a.addEventListener('pointermove',function(e){var b=a.getBoundingClientRect();a.style.setProperty('--mx',(e.clientX-b.left)+'px');a.style.setProperty('--my',(e.clientY-b.top)+'px')});
+        box.appendChild(a);
+      });
+    })
+    .catch(function(){note('Could not load projects right now. See them on my GitHub profile.')});
+
+  /* Interactive network background */
+  var c=document.getElementById('net'),x=c.getContext('2d'),W,H,pts=[],mouse={x:-999,y:-999},
+      calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){var d=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    var n=Math.min(110,Math.floor(W*H/14000));pts=[];
+    for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35})}
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i];
+      if(!calm){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+      var dm=Math.hypot(p.x-mouse.x,p.y-mouse.y);
+      x.fillStyle=dm<160?'rgba(56,189,248,.95)':'rgba(138,152,184,.55)';
+      x.beginPath();x.arc(p.x,p.y,dm<160?2.2:1.4,0,6.3);x.fill();
+      for(var j=i+1;j<pts.length;j++){
+        var q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+        if(d<120){var near=Math.min(dm,Math.hypot(q.x-mouse.x,q.y-mouse.y))<160;
+          x.strokeStyle=(near?'rgba(167,139,250,':'rgba(56,189,248,')+((1-d/120)*(near?.7:.18))+')';
+          x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}
+      }
+    }
+    if(!calm)requestAnimationFrame(draw);
+  }
+  addEventListener('pointermove',function(e){mouse.x=e.clientX;mouse.y=e.clientY});
+  addEventListener('resize',function(){size();if(calm)draw()});
+  size();draw();
+})();
+</script>
+</body>
+</html>
